@@ -86,12 +86,14 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
     headers['Authorization'] = `Bearer ${token}`;
   }
 
-  // Dev auth headers for backend (until JWT guard is implemented)
-  if (devUser?.userId) {
-    headers['x-user-id'] = devUser.userId;
-  }
-  if (devUser?.employeeCode) {
-    headers['x-employee-code'] = devUser.employeeCode;
+  // Dev auth headers — only in local development
+  if (import.meta.env.DEV && devUser) {
+    if (devUser.userId) {
+      headers['x-user-id'] = devUser.userId;
+    }
+    if (devUser.employeeCode) {
+      headers['x-employee-code'] = devUser.employeeCode;
+    }
   }
 
   const response = await fetch(url, {
