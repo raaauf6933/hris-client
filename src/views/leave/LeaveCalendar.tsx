@@ -1,11 +1,9 @@
 import { useMemo, useState } from 'react'
 import Card from '../../components/Card'
-import Badge from '../../components/Badge'
 import Button from '../../components/Button'
 import { leaveRequests as mockLeaveRequests, leaveTypes as mockLeaveTypes } from '../../data/leaves'
 import { employees as mockEmployees } from '../../data/employees'
-import { filterByScope, getCurrentEmployeeId } from '../../data/dataScope'
-import { getCurrentUser } from '../../data/auth'
+import { filterByScope } from '../../data/dataScope'
 import type { LeaveRequest, LeaveType } from '../../api/leaves'
 
 interface LeaveCalendarProps {
@@ -54,8 +52,6 @@ const dayHeaders = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 interface LeaveCalendarProps {}
 
 export default function LeaveCalendar({ requests: apiRequests, leaveTypes: apiLeaveTypes }: LeaveCalendarProps) {
-  const user = getCurrentUser()
-  const currentEmpId = getCurrentEmployeeId()
   const now = new Date()
   const [viewYear, setViewYear] = useState(now.getFullYear())
   const [viewMonth, setViewMonth] = useState(now.getMonth())

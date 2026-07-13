@@ -111,9 +111,6 @@ export default function ApprovalQueue({ onApprove, onReject, onViewDetail, pendi
           <p className="text-sm text-gray-500 mt-0.5">
             Filed {getDaysSince(lr)} · Reason: {lr.reason}
           </p>
-          {lr.comments && (
-            <p className="text-xs text-gray-400 mt-1 italic">"{lr.comments}"</p>
-          )}
         </div>
 
         <div className="flex items-center gap-2 shrink-0">

@@ -144,9 +144,8 @@ export default function EmployeeDetailView() {
       {/* Error */}
       {error && (
         <Card padding="sm">
-          <div className="text-red-600 text-sm flex items-center gap-2">
+          <div className="text-red-600 text-sm">
             <span>⚠ {error}</span>
-            <Button variant="secondary" size="sm" onClick={() => setError('')}>Dismiss</Button>
           </div>
         </Card>
       )}

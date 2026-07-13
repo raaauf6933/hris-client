@@ -3,7 +3,6 @@ import Card from '../../components/Card'
 import Badge from '../../components/Badge'
 import Button from '../../components/Button'
 import PageHeader from '../../components/PageHeader'
-import Select from '../../components/Select'
 import { employees } from '../../data/employees'
 import { departments } from '../../data/departments'
 import { leaveRequests, leaveTypes } from '../../data/leaves'
@@ -13,13 +12,6 @@ type ReportType = 'headcount' | 'leave' | 'attendance'
 
 export default function ReportsView() {
   const [reportType, setReportType] = useState<ReportType>('headcount')
-  const [deptFilter, setDeptFilter] = useState('')
-
-  const filteredEmployees = useMemo(() => {
-    return deptFilter
-      ? employees.filter((e) => e.departmentId === Number(deptFilter))
-      : employees
-  }, [deptFilter])
 
   const headcountByDept = useMemo(() => {
     return departments.map((d) => ({

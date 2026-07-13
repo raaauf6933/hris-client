@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import Card from '../../components/Card'
-import { leaveTypes as mockLeaveTypes, leaveBalances as mockBalances, getLeaveBalanceForEmployee } from '../../data/leaves'
+import { leaveTypes as mockLeaveTypes, getLeaveBalanceForEmployee } from '../../data/leaves'
 import { employees as mockEmployees } from '../../data/employees'
 import { filterByScope, getCurrentEmployeeId } from '../../data/dataScope'
 import { getCurrentUser } from '../../data/auth'

@@ -344,7 +344,7 @@ export default function EmployeeCreateView() {
           <p className="text-sm text-gray-500 mb-4">Add educational background</p>
           {eduList.map((e, i) => (
             <div key={i} className="grid grid-cols-2 gap-3 mb-3 p-3 bg-gray-50 rounded-lg">
-              <Select label="Level" value={e.level} onChange={(v) => { const n = [...eduList]; n[i].level = v; setEduList(n) }}
+              <Select label="Level" value={e.level} onChange={(ev) => { const n = [...eduList]; n[i].level = ev.target.value; setEduList(n) }}
                 options={['Elementary','HighSchool','Vocational','Associate','Bachelors','Masters','Doctorate'].map((v) => ({ value: v, label: v }))} />
               <TextField label="Year Graduated" type="number" value={e.yearGraduated} onChange={(ev) => { const n = [...eduList]; n[i].yearGraduated = ev.target.value; setEduList(n) }} />
               <TextField label="School Name" value={e.schoolName} onChange={(ev) => { const n = [...eduList]; n[i].schoolName = ev.target.value; setEduList(n) }} placeholder="University of..." />
@@ -363,7 +363,7 @@ export default function EmployeeCreateView() {
           {skillList.map((s, i) => (
             <div key={i} className="grid grid-cols-3 gap-3 mb-3 p-3 bg-gray-50 rounded-lg">
               <TextField label="Skill Name" value={s.skillName} onChange={(ev) => { const n = [...skillList]; n[i].skillName = ev.target.value; setSkillList(n) }} placeholder="React" />
-              <Select label="Proficiency" value={s.proficiency} onChange={(v) => { const n = [...skillList]; n[i].proficiency = v; setSkillList(n) }}
+              <Select label="Proficiency" value={s.proficiency} onChange={(ev) => { const n = [...skillList]; n[i].proficiency = ev.target.value; setSkillList(n) }}
                 options={['Beginner','Intermediate','Advanced','Expert'].map((v) => ({ value: v, label: v }))} />
               <TextField label="Years Exp." type="number" value={s.yearsExperience} onChange={(ev) => { const n = [...skillList]; n[i].yearsExperience = ev.target.value; setSkillList(n) }} />
               <button onClick={() => setSkillList(skillList.filter((_, j) => j !== i))} className="text-red-500 text-xs hover:underline col-span-3">Remove</button>
